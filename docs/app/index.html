@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Éclore</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1d1228">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Éclore">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="icone.png">
+<link rel="manifest" href="app.webmanifest">
+<link rel="stylesheet" href="app.css">
+<style>.card:has(#p-matin){display:none}</style>
+</head>
+<body>
+<div id="load"><span>Éclore</span></div>
+<div id="sb"></div>
+<nav id="nav" aria-label="Sections"></nav>
+<main id="main"></main>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status" hidden></div>
+<script src="app.js"></script>
+<script>navigator.serviceWorker?.register('sw.js').catch(() => {});navigator.storage?.persist?.().catch(() => {});</script>
+</body>
+</html>
