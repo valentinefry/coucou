@@ -3,10 +3,11 @@ on: [workflow_dispatch]
 permissions:
   contents: write
 jobs:
-  ios:
-    runs-on: macos-latest
+  ranger:
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with: {ref: main}
       - name: Ranger les fichiers dans leurs dossiers
         run: |
           Z=$(ls Eclore*.zip 2>/dev/null | head -1)
@@ -20,6 +21,12 @@ jobs:
             git commit -qm "Fichiers ranges"
             git push
           fi
+  ios:
+    needs: ranger
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
       - uses: actions/setup-node@v4
         with: {node-version: 24}
       - name: Choisir le Xcode le plus récent
