@@ -38,6 +38,8 @@ async function schedule(S) {
 
 export async function share({uri, path, data}) {
   if (phone) { try { await Share.share({title: 'Sauvegarde Éclore', files: [uri]}); } catch (e) { if (!/cancel/i.test(e?.message || '')) throw e; } return; }
+  const f = new File([data], path, {type: 'application/json'});
+  if (navigator.canShare?.({files: [f]})) { try { await navigator.share({files: [f]}); } catch (e) { if (e?.name !== 'AbortError') throw e; } return; }
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], {type: 'application/json'})); a.download = path; a.click();
 }
 
