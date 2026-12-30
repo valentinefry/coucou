@@ -1,0 +1,15 @@
+{
+  "appId": "com.exemple.eclore",
+  "appName": "Éclore",
+  "webDir": "www",
+  "backgroundColor": "#1d1228",
+  "ios": {
+    "contentInset": "never"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 400,
+      "backgroundColor": "#1d1228"
+    }
+  }
+}

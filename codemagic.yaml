@@ -1,0 +1,32 @@
+# Construit, signe et envoie l'application sur TestFlight, sans Mac.
+# À faire avant : remplacer bundle_identifier par le même identifiant que dans app.config.json,
+# et nommer la clé App Store Connect "cle-apple" dans Codemagic.
+workflows:
+  ios-testflight:
+    name: iPhone vers TestFlight
+    instance_type: mac_mini_m2
+    max_build_duration: 40
+    integrations:
+      app_store_connect: cle-apple
+    environment:
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.exemple.eclore
+      node: 24
+      xcode: latest
+    scripts:
+      - name: Dépendances
+        script: npm ci
+      - name: Construire
+        script: RELEASE=1 npm run build && npx cap sync ios
+      - name: Signature
+        script: xcode-project use-profiles --project ios/App/App.xcodeproj
+      - name: Fabriquer l'application
+        script: xcode-project build-ipa --project ios/App/App.xcodeproj --scheme App
+    artifacts:
+      - build/ios/ipa/*.ipa
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: false
+        submit_to_app_store: false
